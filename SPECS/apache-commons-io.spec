@@ -1,7 +1,7 @@
 Name:           apache-commons-io
 Epoch:          1
 Version:        2.6
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Utilities to assist with developing IO functionality
 License:        ASL 2.0
 URL:            http://commons.apache.org/io
@@ -9,7 +9,7 @@ BuildArch:      noarch
 
 Source0:        http://archive.apache.org/dist/commons/io/source/commons-io-%{version}-src.tar.gz
 
-BuildRequires:  maven-local
+BuildRequires:  maven-local-openjdk8
 BuildRequires:  mvn(junit:junit)
 BuildRequires:  mvn(org.apache.commons:commons-parent:pom:)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-antrun-plugin)
@@ -43,6 +43,9 @@ sed -i -e /reuseForks/d -e /forkCount/d pom.xml
 %doc RELEASE-NOTES.txt
 
 %changelog
+* Sat Jan 25 2020 Mikolaj Izdebski <mizdebsk@redhat.com> - 1:2.6-6
+- Build with OpenJDK 8
+
 * Tue Nov 05 2019 Mikolaj Izdebski <mizdebsk@redhat.com> - 1:2.6-5
 - Mass rebuild for javapackages-tools 201902
 
